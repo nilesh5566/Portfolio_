@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { background: rgb(var(--c-ink)); color: rgb(var(--c-fg)); overflow-x: clip; transition: background-color .4s ease, color .4s ease; }
+:focus-visible { outline: 3px solid rgb(var(--c-mint)); outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgb(var(--c-mint)); color: rgb(var(--c-onaccent)); }
+
+@layer components {
+  .band { @apply px-4 py-20 sm:px-8 md:py-28; }
+  .wrap { @apply mx-auto max-w-6xl; }
+  .h2 { @apply font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl; text-wrap: balance; }
+  .lede { @apply mt-4 max-w-2xl text-lg text-mute; }
+  .btn { @apply inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-[15px] font-semibold transition hover:border-white/60 hover:bg-white/5; }
+  .btn-solid { @apply border-mint bg-mint text-onaccent hover:bg-mint/90 hover:border-mint; }
+  .glass { @apply rounded-2xl border border-line bg-panel/80 backdrop-blur; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
